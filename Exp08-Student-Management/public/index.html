@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#142d4e">
+    <meta name="description" content="Manage student records, courses, and academic performance.">
+    <title>Student Management</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <main class="app">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Campus home"><span class="brand-icon">C</span> campus<span class="brand-light">desk</span></a>
+        <div class="topbar-right"><span class="status-dot"></span> Academic dashboard <span class="avatar">AD</span></div>
+      </header>
+
+      <section class="intro">
+        <div>
+          <p class="eyebrow">ACADEMIC SERVICES <span>/</span> STUDENTS</p>
+          <h1>Student management</h1>
+          <p class="subtitle">Keep every student record in one place.</p>
+        </div>
+        <button id="add-student" class="button button-primary" type="button"><span aria-hidden="true">＋</span> Add student</button>
+      </section>
+
+      <div id="offline-banner" class="offline-banner" role="status" hidden>The API is unreachable. Check your connection or restart the server.</div>
+
+      <section class="stats-grid" id="stats-card" aria-label="Student statistics">
+        <article class="stat-card stat-total"><span class="stat-label">TOTAL STUDENTS</span><strong id="stat-total">—</strong><span class="stat-foot"><span class="stat-mark">↗</span> Enrolled records</span></article>
+        <article class="stat-card"><span class="stat-label">TOP COURSE</span><strong id="stat-top-course">—</strong><span id="stat-top-count" class="stat-foot">By student count</span></article>
+        <article class="stat-card"><span class="stat-label">AVERAGE GPA</span><strong id="stat-gpa">—</strong><span class="stat-foot">Across all courses</span></article>
+        <article class="stat-card"><span class="stat-label">COURSES</span><strong id="stat-courses">04</strong><span class="stat-foot">Active programs</span></article>
+      </section>
+
+      <section class="directory" aria-labelledby="directory-title">
+        <div class="directory-heading">
+          <div><h2 id="directory-title">Student directory</h2><p id="result-count">Loading records...</p></div>
+          <label class="search-box"><span aria-hidden="true">⌕</span><input id="search-input" type="search" placeholder="Search students..." aria-label="Search students"></label>
+        </div>
+        <nav class="course-filters" aria-label="Filter by course">
+          <button class="filter-chip active" type="button" data-course="">All students</button>
+          <button class="filter-chip" type="button" data-course="CSE">CSE</button>
+          <button class="filter-chip" type="button" data-course="ECE">ECE</button>
+          <button class="filter-chip" type="button" data-course="ME">ME</button>
+          <button class="filter-chip" type="button" data-course="CE">CE</button>
+        </nav>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>STUDENT</th><th>ROLL NUMBER</th><th>COURSE</th><th>YEAR</th><th>GPA</th><th><span class="visually-hidden">Actions</span></th></tr></thead>
+            <tbody id="student-rows"><tr><td class="table-message" colspan="6">Loading students...</td></tr></tbody>
+          </table>
+        </div>
+        <footer class="table-footer"><span id="page-summary">—</span><div class="pagination"><button id="previous-page" type="button" aria-label="Previous page">‹</button><span id="page-number">1</span><button id="next-page" type="button" aria-label="Next page">›</button></div></footer>
+      </section>
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </main>
+
+    <dialog id="student-dialog" class="student-dialog">
+      <form id="student-form">
+        <div class="dialog-heading"><div><p class="eyebrow">STUDENT RECORD</p><h2 id="dialog-title">Add student</h2></div><button id="close-dialog" class="close-button" type="button" aria-label="Close">×</button></div>
+        <div class="form-grid">
+          <label>Full name<input name="name" maxlength="80" required placeholder="e.g. Aanya Sharma"></label>
+          <label>Roll number<input name="rollNo" maxlength="20" required placeholder="e.g. CSE-2024-07"></label>
+          <label>Email address<input name="email" type="email" required placeholder="student@college.edu"></label>
+          <label>Course<select name="course" required><option value="">Select course</option><option>CSE</option><option>ECE</option><option>ME</option><option>CE</option></select></label>
+          <label>Year<select name="year" required><option value="">Select year</option><option value="1">Year 1</option><option value="2">Year 2</option><option value="3">Year 3</option><option value="4">Year 4</option></select></label>
+          <label>GPA<input name="gpa" type="number" min="0" max="10" step="0.01" required placeholder="0.00"></label>
+        </div>
+        <p id="form-error" class="form-error" role="alert"></p>
+        <div class="dialog-actions"><button id="cancel-dialog" class="button button-secondary" type="button">Cancel</button><button class="button button-primary" type="submit">Save student</button></div>
+      </form>
+    </dialog>
+  </body>
+</html>

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f4f0">
+    <meta name="description" content="Generate original images, enhance prompts, and caption your pictures with AI.">
+    <title>Canvas — AI Image Studio</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Canvas home"><span class="brand-mark">C</span><span>canvas<span class="brand-dot">.</span></span></a>
+      <div class="topbar-right">
+        <span class="privacy"><i></i> Your prompts stay on your device</span>
+        <span class="edition">AI IMAGE STUDIO <b>·</b> EXP 12</span>
+      </div>
+    </header>
+
+    <main class="shell">
+      <section class="hero">
+        <span class="eyebrow"><span>✦</span> YOUR CREATIVE SPACE</span>
+        <h1>Imagine it.<br><em>Bring it to life.</em></h1>
+        <p>Make something wonderful from a few words, or find the words<br class="desktop-only"> to describe an image you already love.</p>
+      </section>
+
+      <nav class="tabs" aria-label="Image studio tools" role="tablist">
+        <button class="tab active" id="generate-tab" type="button" role="tab" aria-selected="true" aria-controls="generate-panel" data-tab="generate"><span>✳</span> Generate</button>
+        <button class="tab" id="caption-tab" type="button" role="tab" aria-selected="false" aria-controls="caption-panel" data-tab="caption"><span>▧</span> Caption <span class="tab-status" id="caption-tab-status">checking</span></button>
+      </nav>
+
+      <section class="panel active" id="generate-panel" role="tabpanel" aria-labelledby="generate-tab">
+        <div class="workspace">
+          <section class="composer card">
+            <div class="section-top">
+              <div><span class="step-tag">01 — SET YOUR SCENE</span><h2>What do you imagine?</h2></div>
+              <span class="required-note">A little detail goes a long way</span>
+            </div>
+            <form id="generate-form" novalidate>
+              <div class="prompt-heading"><label for="prompt">YOUR PROMPT</label><span id="prompt-count">0 / 1,000</span></div>
+              <textarea id="prompt" name="prompt" maxlength="1000" placeholder="A tiny bookshop on a rainy Paris street, warm light glowing through the windows…" required></textarea>
+              <div class="prompt-actions">
+                <button class="text-action" type="button" id="enhance-button"><span>✦</span> Enhance prompt</button>
+                <span class="assist-note">Add setting, light, and mood in one click</span>
+              </div>
+
+              <div class="field-label"><span>CHOOSE A STYLE</span><small>Pick the look and feel</small></div>
+              <fieldset class="style-grid">
+                <legend class="sr-only">Choose an image style</legend>
+                <button type="button" class="style-card active" data-style="photoreal" aria-pressed="true"><span class="style-art art-photo">◉</span><span><b>Photoreal</b><small>Natural &amp; crisp</small></span><i>✓</i></button>
+                <button type="button" class="style-card" data-style="3d" aria-pressed="false"><span class="style-art art-3d">◈</span><span><b>3D render</b><small>Soft studio light</small></span><i>✓</i></button>
+                <button type="button" class="style-card" data-style="watercolor" aria-pressed="false"><span class="style-art art-water">❋</span><span><b>Watercolor</b><small>Soft &amp; textured</small></span><i>✓</i></button>
+                <button type="button" class="style-card" data-style="anime" aria-pressed="false"><span class="style-art art-anime">✿</span><span><b>Anime</b><small>Vibrant line art</small></span><i>✓</i></button>
+                <button type="button" class="style-card" data-style="neon" aria-pressed="false"><span class="style-art art-neon">ϟ</span><span><b>Neon</b><small>Electric &amp; bold</small></span><i>✓</i></button>
+                <button type="button" class="style-card" data-style="pixel" aria-pressed="false"><span class="style-art art-pixel">▦</span><span><b>Pixel art</b><small>Retro 16-bit</small></span><i>✓</i></button>
+              </fieldset>
+
+              <div class="options-grid">
+                <fieldset class="aspect-field">
+                  <legend class="field-label">IMAGE SHAPE</legend>
+                  <div class="aspect-options">
+                    <label class="aspect-option selected"><input type="radio" name="aspect" value="square" checked><span class="aspect-icon square-icon"></span><span><b>Square</b><small>1024 × 1024</small></span></label>
+                    <label class="aspect-option"><input type="radio" name="aspect" value="portrait"><span class="aspect-icon portrait-icon"></span><span><b>Portrait</b><small>768 × 1152</small></span></label>
+                    <label class="aspect-option"><input type="radio" name="aspect" value="landscape"><span class="aspect-icon landscape-icon"></span><span><b>Landscape</b><small>1152 × 768</small></span></label>
+                  </div>
+                </fieldset>
+                <div class="right-options">
+                  <label class="select-field" for="provider"><span>IMAGE PROVIDER</span><select id="provider"><option value="pollinations">Pollinations · free</option><option value="openai">OpenAI · DALL·E 3</option><option value="demo">Local demo</option></select></label>
+                  <label class="select-field seed-field" for="seed"><span>SEED <small>OPTIONAL</small></span><input id="seed" type="number" min="0" max="4294967295" step="1" placeholder="Random each time"></label>
+                  <p class="provider-hint" id="provider-hint">Free image generation · no key required</p>
+                </div>
+              </div>
+
+              <div class="form-bottom">
+                <p class="form-note"><span>✧</span> Same prompt + seed = repeatable result</p>
+                <button class="primary-button" id="generate-button" type="submit"><span>✦</span><span id="generate-label">Create image</span><b>↗</b></button>
+              </div>
+            </form>
+            <p class="error-message" id="generate-error" role="alert" hidden></p>
+          </section>
+
+          <aside class="preview card" aria-label="Generated image preview">
+            <div class="preview-head"><div><span class="step-tag">02 — YOUR CREATION</span><h2 id="preview-title">A blank canvas</h2></div><span class="preview-indicator"><i></i> READY</span></div>
+            <div class="image-stage" id="image-stage" aria-live="polite">
+              <div class="stage-empty" id="stage-empty"><span class="empty-spark">✳</span><p>Your next idea is waiting.</p><small>Describe it on the left,<br>then let imagination do its thing.</small></div>
+              <div class="skeleton" id="image-skeleton" hidden><span></span><i></i><b>Creating your image…</b><small>This can take a little moment</small></div>
+              <div class="stage-error" id="stage-error" hidden><span>☁</span><b>That didn’t quite work.</b><small id="stage-error-text">Check your connection and try again.</small><button type="button" class="retry-button" id="retry-button">↻ Try again</button></div>
+              <img id="generated-image" alt="Your generated image" hidden>
+            </div>
+            <div class="image-details" id="image-details" hidden>
+              <div class="detail-line"><span class="provider-badge" id="provider-badge">POLLINATIONS</span><span id="seed-label">Seed —</span></div>
+              <div class="image-actions"><a class="secondary-button" id="download-button" download="canvas-image.png" href="#" aria-disabled="true">↓ Download</a><button class="secondary-button" type="button" id="reuse-button">↶ Reuse prompt</button></div>
+            </div>
+          </aside>
+        </div>
+
+        <section class="gallery card" aria-label="Recent generated images">
+          <div class="gallery-heading"><div><span class="step-tag">YOUR RECENT WORK</span><h2>Image history</h2></div><span class="gallery-count" id="gallery-count">0 images</span></div>
+          <div class="gallery-grid" id="gallery-grid"><div class="gallery-empty"><span>▧</span><p>Your creations will collect here.</p><small>Images from this session appear in your gallery.</small></div></div>
+        </section>
+      </section>
+
+      <section class="panel caption-panel" id="caption-panel" role="tabpanel" aria-labelledby="caption-tab" hidden>
+        <div class="caption-layout">
+          <section class="caption-uploader card">
+            <div class="section-top">
+              <div><span class="step-tag">01 — ADD AN IMAGE</span><h2>What’s in your picture?</h2></div>
+              <span class="required-note">PNG, JPG, WEBP or GIF · up to 7 MB</span>
+            </div>
+            <label class="dropzone" id="dropzone" for="image-file" tabindex="0">
+              <input id="image-file" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+              <span class="upload-mark">↑</span><strong>Drop an image here</strong><span>or <u>browse files</u></span>
+              <small>Your image is sent securely to Gemini for captioning.</small>
+            </label>
+            <div class="upload-preview" id="upload-preview" hidden><img id="uploaded-image" alt="Image selected for captioning"><div><b id="uploaded-name"></b><small id="uploaded-size"></small><button type="button" class="text-action" id="remove-image">Remove image</button></div></div>
+            <button type="button" class="primary-button caption-button" id="caption-button" disabled><span>✦</span><span id="caption-label">Generate caption</span><b>↗</b></button>
+            <p class="caption-notice" id="caption-notice">Captioning is disabled until <code>GEMINI_API_KEY</code> is configured on the server.</p>
+            <p class="error-message" id="caption-error" role="alert" hidden></p>
+          </section>
+          <section class="caption-result card" aria-live="polite">
+            <div class="preview-head"><div><span class="step-tag">02 — IMAGE CAPTION</span><h2>Your caption</h2></div><span class="preview-indicator"><i></i> <span id="caption-state">WAITING</span></span></div>
+            <div class="caption-output" id="caption-output"><div class="caption-empty"><span>✧</span><p>Give your image a voice.</p><small>Upload a picture and your caption<br>will appear here.</small></div></div>
+            <div class="caption-result-footer"><span>✦ Describes what’s visible in the image</span><button type="button" id="copy-caption" class="secondary-button" disabled>▢ Copy caption</button></div>
+          </section>
+        </div>
+      </section>
+
+      <footer><span class="footer-brand">canvas<span>.</span></span><span>Make room for imagination.</span><span>AI IMAGE STUDIO · EXP 12</span></footer>
+    </main>
+  </body>
+</html>

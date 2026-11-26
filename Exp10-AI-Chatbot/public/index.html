@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f8f6ff">
+    <meta name="description" content="Ask Medha AI, your RGUKT RK Valley virtual campus helpdesk.">
+    <title>Chat | Medha AI</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Medha AI home">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <h1 class="brand-copy"><strong id="brand-name">Medha AI</strong><small id="brand-college">RGUKT RK Valley</small></h1>
+      </a>
+      <nav class="top-nav" aria-label="Main navigation">
+        <a href="#home"><span aria-hidden="true">⌂</span>Home</a>
+        <a class="selected" href="#chat"><span aria-hidden="true">◉</span>Chat</a>
+        <a href="#dashboard"><span aria-hidden="true">▦</span>Dashboard</a>
+        <a href="#about"><span aria-hidden="true">ⓘ</span>About</a>
+        <a href="#admin"><span aria-hidden="true">▧</span>Admin</a>
+      </nav>
+      <div class="user-chip"><span class="user-avatar" aria-hidden="true">U</span><span>Visitor</span></div>
+    </header>
+
+    <main class="workspace" id="chat">
+      <section class="conversation-panel" aria-label="Chat with the campus assistant">
+        <div class="chat-topline">
+          <div class="mobile-assistant">
+            <span class="assistant-icon" aria-hidden="true">✦</span>
+            <span><strong id="mobile-assistant-name">Medha AI</strong><small><i></i> Always available</small></span>
+          </div>
+          <span class="secure-note"><span aria-hidden="true">●</span> Campus helpdesk</span>
+          <button class="reset-button" id="reset-chat" type="button" aria-label="Reset conversation" title="Reset conversation">↻<span>New chat</span></button>
+        </div>
+
+        <div class="demo-notice" id="demo-notice" role="status" hidden>
+          <span aria-hidden="true">✦</span>
+          <span><strong>Demo mode</strong> — answers use a campus FAQ guide. Add an AI API key for conversational AI.</span>
+        </div>
+
+        <div class="messages" id="messages" aria-live="polite" aria-relevant="additions text"></div>
+        <div class="suggestions" id="suggestions" aria-label="Suggested questions">
+          <button type="button" data-prompt="How do I apply for admission?">Admissions</button>
+          <button type="button" data-prompt="Where can I find current fee and scholarship details?">Fees &amp; scholarships</button>
+          <button type="button" data-prompt="Tell me about hostels and campus facilities.">Hostels &amp; facilities</button>
+          <button type="button" data-prompt="How can I contact the placement cell?">Placements</button>
+        </div>
+
+        <form class="composer" id="chat-form">
+          <label class="visually-hidden" for="message-input">Your message</label>
+          <textarea id="message-input" name="message" rows="1" maxlength="2000" placeholder="Ask me anything about campus..." required></textarea>
+          <div class="composer-footer">
+            <span>Up to 2000 characters</span>
+            <button class="send-button" id="send-button" type="submit" aria-label="Send message" disabled><span>Send</span><span aria-hidden="true">➤</span></button>
+          </div>
+        </form>
+        <p class="privacy-note">Please don’t share passwords or sensitive personal information.</p>
+      </section>
+
+      <aside class="info-panel" aria-label="About the campus assistant">
+        <div class="info-heading">
+          <span class="assistant-icon large" aria-hidden="true">✦</span>
+          <span><strong id="panel-assistant-name">Medha AI</strong><small><i></i> Always available</small></span>
+          <span class="provider-badge" id="provider-badge">DEMO</span>
+        </div>
+        <div class="illustration-card" aria-hidden="true">
+          <div class="spark spark-one">✦</div><div class="spark spark-two">✧</div>
+          <div class="robot">
+            <div class="robot-antenna"></div>
+            <div class="robot-head"><span class="robot-eye"></span><span class="robot-eye"></span><span class="robot-mouth"></span></div>
+            <div class="robot-body"><span class="robot-dot"></span></div>
+            <div class="robot-arm left"></div><div class="robot-arm right"></div>
+          </div>
+          <div class="phone-mockup"><span class="phone-camera"></span><span class="phone-screen"><i></i><i></i><i></i></span></div>
+          <span class="powered-label">✦ AI helpdesk</span>
+          <span class="corner corner-tl"></span><span class="corner corner-br"></span>
+        </div>
+        <section class="assistant-card">
+          <h2><span></span>Your Campus Assistant</h2>
+          <p>Get helpful guidance about admissions, courses, fees, hostels, campus facilities, placements, and how to reach the right office.</p>
+        </section>
+        <h2 class="section-title"><span></span>What I can help with</h2>
+        <div class="feature-list">
+          <div class="feature feature-purple"><span class="feature-icon">▤</span><span><strong>Academic help</strong><small>Admissions &amp; courses</small></span></div>
+          <div class="feature feature-blue"><span class="feature-icon">◇</span><span><strong>Campus information</strong><small>Hostels &amp; facilities</small></span></div>
+          <div class="feature feature-pink"><span class="feature-icon">◎</span><span><strong>Student support</strong><small>Fees &amp; placements</small></span></div>
+        </div>
+        <p class="contact-card">Need a specific or current detail? <strong id="contact-hint">Email the college helpdesk.</strong></p>
+      </aside>
+    </main>
+  </body>
+</html>

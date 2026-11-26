@@ -1,0 +1,74 @@
+{
+  "info": {
+    "name": "Medha AI Campus Helpdesk",
+    "description": "Health, configuration, FAQ chat, validation, and session reset checks for the campus helpdesk API.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" },
+    { "key": "sessionId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/health" },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('API is healthy', () => { pm.response.to.have.status(200); pm.expect(pm.response.json().status).to.eql('ok'); });"] } }]
+    },
+    {
+      "name": "Chat config",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/chat/config" },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Config includes provider and demo flag', () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.provider).to.be.a('string'); pm.expect(body.demo).to.be.a('boolean'); });"] } }]
+    },
+    {
+      "name": "Ask about fees (demo mode)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"message\": \"Where can I find current fee details?\",\n  \"provider\": \"demo\"\n}", "options": { "raw": { "language": "json" } } },
+        "url": "{{baseUrl}}/api/chat"
+      },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Chat responds with a session and safe fee guidance', () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.reply).to.include('fee'); pm.expect(body.sessionId).to.be.a('string'); pm.expect(body.demo).to.be.a('boolean'); pm.collectionVariables.set('sessionId', body.sessionId); });"] } }]
+    },
+    {
+      "name": "Follow-up in same session",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"message\": \"Can you tell me more?\",\n  \"sessionId\": \"{{sessionId}}\",\n  \"provider\": \"demo\"\n}", "options": { "raw": { "language": "json" } } },
+        "url": "{{baseUrl}}/api/chat"
+      },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Follow-up reuses the conversation session', () => { pm.response.to.have.status(200); pm.expect(pm.response.json().sessionId).to.eql(pm.collectionVariables.get('sessionId')); });"] } }]
+    },
+    {
+      "name": "Reject missing message",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"message\": \"   \"\n}", "options": { "raw": { "language": "json" } } },
+        "url": "{{baseUrl}}/api/chat"
+      },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Empty message is rejected', () => { pm.response.to.have.status(400); pm.expect(pm.response.json().error).to.be.a('string'); });"] } }]
+    },
+    {
+      "name": "Reject message over 2000 characters",
+      "event": [{
+        "listen": "prerequest",
+        "script": { "type": "text/javascript", "exec": ["pm.variables.set('longMessage', 'x'.repeat(2001));"] }
+      }, {
+        "listen": "test",
+        "script": { "type": "text/javascript", "exec": ["pm.test('Oversized message is rejected', () => { pm.response.to.have.status(400); pm.expect(pm.response.json().error).to.include('2000'); });"] }
+      }],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"message\": \"{{longMessage}}\"\n}", "options": { "raw": { "language": "json" } } },
+        "url": "{{baseUrl}}/api/chat"
+      }
+    },
+    {
+      "name": "Clear conversation",
+      "request": { "method": "DELETE", "url": "{{baseUrl}}/api/chat/{{sessionId}}" },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Session is cleared', () => pm.response.to.have.status(204));"] } }]
+    }
+  ]
+}

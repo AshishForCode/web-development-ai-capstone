@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f8f7f4">
+    <meta name="description" content="Create blog, email, and social media content with an AI writing assistant.">
+    <title>Draftly — AI Content Studio</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Draftly home">
+        <span class="brand-mark" aria-hidden="true">d</span>
+        <span>draftly<span class="brand-dot">.</span></span>
+      </a>
+      <div class="topbar-meta"><span class="privacy"><i></i> Your ideas stay yours</span><span class="mode-badge" id="mode-badge">Checking mode…</span></div>
+    </header>
+
+    <main class="shell">
+      <section class="hero">
+        <span class="eyebrow"><span aria-hidden="true">✦</span> YOUR AI WRITING PARTNER</span>
+        <h1>Good ideas deserve<br><em>great words.</em></h1>
+        <p>Turn the thought in your head into something worth sharing.<br class="wide-only"> Pick a format, set your voice, and make it yours.</p>
+      </section>
+
+      <div class="workspace">
+        <section class="composer card" aria-label="Content generator">
+          <div class="section-top">
+            <div><span class="step-tag">01 — SET YOUR DIRECTION</span><h2>What are we making?</h2></div>
+            <span class="required-note">A few details go a long way</span>
+          </div>
+
+          <fieldset class="type-grid">
+            <legend class="sr-only">Choose a content type</legend>
+            <button type="button" class="type-card active" data-type="blog" aria-pressed="true">
+              <span class="type-icon blog-icon">¶</span><span class="type-copy"><strong>Blog post</strong><small>Explore an idea</small></span><span class="type-check">✓</span>
+            </button>
+            <button type="button" class="type-card" data-type="email" aria-pressed="false">
+              <span class="type-icon email-icon">↗</span><span class="type-copy"><strong>Email</strong><small>Start a conversation</small></span><span class="type-check">✓</span>
+            </button>
+            <button type="button" class="type-card" data-type="instagram" aria-pressed="false">
+              <span class="type-icon instagram-icon">◎</span><span class="type-copy"><strong>Instagram</strong><small>Stop the scroll</small></span><span class="type-check">✓</span>
+            </button>
+            <button type="button" class="type-card" data-type="x" aria-pressed="false">
+              <span class="type-icon x-icon">𝕏</span><span class="type-copy"><strong>X thread</strong><small>Share in a thread</small></span><span class="type-check">✓</span>
+            </button>
+            <button type="button" class="type-card" data-type="linkedin" aria-pressed="false">
+              <span class="type-icon linkedin-icon">in</span><span class="type-copy"><strong>LinkedIn</strong><small>Lead with insight</small></span><span class="type-check">✓</span>
+            </button>
+          </fieldset>
+
+          <form id="generate-form" novalidate>
+            <div class="field-heading">
+              <label for="topic">YOUR TOPIC</label><span id="topic-count">0 / 1,000</span>
+            </div>
+            <div class="textarea-wrap">
+              <textarea id="topic" name="topic" minlength="3" maxlength="1000" placeholder="What should your content be about? Add a little context…" required></textarea>
+              <span class="textarea-spark" aria-hidden="true">✳</span>
+            </div>
+            <div class="example-row"><span>Try:</span>
+              <button type="button" class="example-chip" data-topic="Simple ways to build a morning routine that actually sticks">A morning routine that sticks</button>
+              <button type="button" class="example-chip" data-topic="Why small, consistent steps make learning a new skill easier">Learning a new skill</button>
+              <button type="button" class="example-chip" data-topic="A thoughtful product launch that puts the customer first">Customer-first launches</button>
+            </div>
+
+            <div class="options-grid">
+              <label class="select-field" for="tone"><span>TONE</span><select id="tone" name="tone">
+                <option value="professional">Professional</option><option value="casual">Casual</option><option value="friendly">Friendly</option><option value="witty">Witty</option><option value="persuasive">Persuasive</option>
+              </select><i aria-hidden="true">⌄</i></label>
+              <label class="select-field" for="length"><span>LENGTH</span><select id="length" name="length">
+                <option value="short">Short</option><option value="medium" selected>Medium</option><option value="long">Long</option>
+              </select><i aria-hidden="true">⌄</i></label>
+            </div>
+
+            <label class="keypoints-label" for="key-points"><span>KEY POINTS <small>OPTIONAL</small></span><span class="keypoints-hint">What should we be sure to mention?</span></label>
+            <textarea class="keypoints" id="key-points" name="keyPoints" placeholder="Add a detail, perspective, or call to action to weave in…"></textarea>
+
+            <div class="form-bottom">
+              <p class="format-hint"><span aria-hidden="true">✦</span> We’ll shape the format to fit your platform.</p>
+              <button class="generate-button" id="generate-button" type="submit"><span class="button-spark" aria-hidden="true">✦</span><span id="button-label">Generate content</span><span aria-hidden="true">↗</span></button>
+            </div>
+          </form>
+          <p class="error-message" id="error-message" role="alert" hidden></p>
+        </section>
+
+        <aside class="history card" aria-label="Generation history">
+          <div class="history-head"><div><span class="history-clock">◷</span><h2>Your drafts</h2></div><span class="session-label">THIS SESSION</span></div>
+          <div class="history-list" id="history-list"><div class="history-empty"><span>✧</span><p>Your next idea is waiting.</p><small>Generated content will appear here.</small></div></div>
+          <div class="history-note"><span>✳</span><p>Every great piece starts somewhere. Start here.</p></div>
+        </aside>
+      </div>
+
+      <section class="result card" aria-live="polite" aria-labelledby="result-heading">
+        <div class="result-head">
+          <div class="result-title"><span class="result-mark">✧</span><div><span class="step-tag">02 — YOUR FIRST DRAFT</span><h2 id="result-heading">The words are yours.</h2></div></div>
+          <div class="result-tools"><span class="char-count" id="char-count">0 characters</span><button class="tool-button" id="copy-button" type="button" disabled><span aria-hidden="true">▢</span> Copy</button><button class="tool-button download-button" id="download-md" type="button" disabled>↓ <span>.md</span></button><button class="tool-button download-button" id="download-txt" type="button" disabled>↓ <span>.txt</span></button></div>
+        </div>
+        <div class="result-content" id="result-content"><div class="result-empty"><span class="empty-art">✳</span><p>Give your idea a little direction.</p><small>Your tailored draft will take shape right here.</small></div></div>
+        <div class="result-foot"><span><i></i> A first draft, ready for your touch</span><span id="result-provider">Waiting for your first prompt</span></div>
+      </section>
+
+      <footer><span class="footer-brand">draftly<span>.</span></span><span>Make something worth sharing.</span><span>AI CONTENT STUDIO · EXP 11</span></footer>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "name": "offcut-streetwear-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  }
+}

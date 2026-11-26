@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#183c34">
+    <meta name="description" content="A secure authentication and role-based access demo.">
+    <title>Account access | Auth Studio</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <main class="app">
+      <header class="page-heading">
+        <a class="brand" href="/" aria-label="Auth Studio home">
+          <span class="brand-mark" aria-hidden="true">A</span>
+          <span>auth studio</span>
+        </a>
+        <span class="security-note"><span aria-hidden="true">●</span> Secure session</span>
+      </header>
+
+      <section class="welcome" id="welcome">
+        <p class="eyebrow">YOUR ACCOUNT, YOUR SPACE</p>
+        <h1>Good to have<br>you <span>here.</span></h1>
+        <p class="subtitle">Sign in to continue, or create an account to get started.</p>
+      </section>
+
+      <section class="auth-card" id="auth-card" aria-label="Account access">
+        <div class="tabs" role="tablist" aria-label="Choose an account action">
+          <button class="tab is-active" id="login-tab" type="button" role="tab" aria-selected="true" aria-controls="login-panel">Log in</button>
+          <button class="tab" id="register-tab" type="button" role="tab" aria-selected="false" aria-controls="register-panel">Create account</button>
+        </div>
+
+        <form id="login-panel" class="auth-form" role="tabpanel" aria-labelledby="login-tab" novalidate>
+          <div class="form-heading">
+            <h2>Welcome back</h2>
+            <p>Enter your details to access your account.</p>
+          </div>
+          <label for="login-email">Email address</label>
+          <input id="login-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+          <p class="field-error" id="login-email-error" aria-live="polite"></p>
+          <label for="login-password">Password</label>
+          <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Your password" required>
+          <p class="field-error" id="login-password-error" aria-live="polite"></p>
+          <p class="form-error" id="login-form-error" role="alert"></p>
+          <button class="button button-primary submit-button" type="submit">Log in <span aria-hidden="true">→</span></button>
+        </form>
+
+        <form id="register-panel" class="auth-form" role="tabpanel" aria-labelledby="register-tab" hidden novalidate>
+          <div class="form-heading">
+            <h2>Create your account</h2>
+            <p>It only takes a moment to get started.</p>
+          </div>
+          <label for="register-name">Full name</label>
+          <input id="register-name" name="name" type="text" autocomplete="name" maxlength="60" placeholder="Your name" required>
+          <p class="field-error" id="register-name-error" aria-live="polite"></p>
+          <label for="register-email">Email address</label>
+          <input id="register-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+          <p class="field-error" id="register-email-error" aria-live="polite"></p>
+          <label for="register-password">Password</label>
+          <input id="register-password" name="password" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters" required>
+          <p class="field-error" id="register-password-error" aria-live="polite"></p>
+          <p class="form-error" id="register-form-error" role="alert"></p>
+          <button class="button button-primary submit-button" type="submit">Create account <span aria-hidden="true">→</span></button>
+        </form>
+
+        <aside class="demo-hint">
+          <span class="hint-icon" aria-hidden="true">i</span>
+          <p>Try the demo: <strong>demo.user@example.com</strong> or <strong>demo.admin@example.com</strong><br>Password: <strong>UserPass123!</strong> / <strong>AdminPass123!</strong></p>
+        </aside>
+      </section>
+
+      <section class="profile-card" id="profile-card" hidden aria-labelledby="profile-heading">
+        <div class="profile-top">
+          <div class="avatar" id="profile-avatar" aria-hidden="true"></div>
+          <div class="profile-intro">
+            <p class="eyebrow">SIGNED IN AS</p>
+            <h2 id="profile-heading"></h2>
+            <p id="profile-email"></p>
+          </div>
+          <span class="role-badge" id="profile-role"></span>
+          <button class="button button-secondary logout-button" id="logout-button" type="button">Log out</button>
+        </div>
+        <div class="profile-details">
+          <div><span>Account status</span><strong><i aria-hidden="true"></i> Active</strong></div>
+          <div><span>Access level</span><strong id="profile-access"></strong></div>
+          <div><span>Member since</span><strong id="profile-created"></strong></div>
+        </div>
+      </section>
+
+      <section class="users-section" id="users-section" hidden aria-labelledby="users-heading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">ADMINISTRATION</p>
+            <h2 id="users-heading">User directory</h2>
+          </div>
+          <span class="user-count" id="user-count"></span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Joined</th><th><span class="visually-hidden">Actions</span></th></tr></thead>
+            <tbody id="users-body"><tr><td class="table-message" colspan="5">Loading users...</td></tr></tbody>
+          </table>
+        </div>
+        <p class="section-error" id="users-error" role="alert"></p>
+      </section>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+      <footer>Built with care. Protected by authentication.</footer>
+    </main>
+  </body>
+</html>

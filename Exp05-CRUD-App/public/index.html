@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#315c48">
+    <meta name="description" content="A simple task manager for planning and tracking your work.">
+    <title>Task Manager</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <main class="app">
+      <header class="page-heading">
+        <div>
+          <p class="eyebrow">YOUR WORKSPACE</p>
+          <h1>Task manager</h1>
+          <p class="subtitle">Make space for what matters.</p>
+        </div>
+        <span class="brand-mark" aria-hidden="true">✓</span>
+      </header>
+
+      <div class="offline-banner" id="offline-banner" role="status" hidden>
+        The API is unreachable. Check your connection or restart the server.
+      </div>
+
+      <section class="create-panel" aria-labelledby="create-heading">
+        <h2 id="create-heading">Add a task</h2>
+        <form id="create-form">
+          <label class="visually-hidden" for="new-title">Task title</label>
+          <input id="new-title" name="title" maxlength="120" required placeholder="What needs to get done?">
+          <label class="visually-hidden" for="new-description">Description</label>
+          <input id="new-description" name="description" maxlength="1000" placeholder="Add a description (optional)">
+          <label class="visually-hidden" for="new-priority">Priority</label>
+          <select id="new-priority" name="priority">
+            <option value="low">Low priority</option>
+            <option value="medium" selected>Medium priority</option>
+            <option value="high">High priority</option>
+          </select>
+          <button class="button button-primary" type="submit">Add task <span aria-hidden="true">+</span></button>
+        </form>
+        <p class="form-error" id="create-error" role="alert"></p>
+      </section>
+
+      <section class="tasks-section" aria-labelledby="tasks-heading">
+        <div class="section-heading">
+          <div>
+            <h2 id="tasks-heading">Your tasks</h2>
+            <p class="task-count" id="task-count"></p>
+          </div>
+          <div class="filters">
+            <label>
+              <span class="visually-hidden">Search tasks</span>
+              <input id="search-input" type="search" placeholder="Search tasks...">
+            </label>
+            <label>
+              <span class="visually-hidden">Filter by completion</span>
+              <select id="done-filter">
+                <option value="">All tasks</option>
+                <option value="false">To do</option>
+                <option value="true">Completed</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <div id="task-list" class="task-list" aria-live="polite">
+          <p class="loading-state">Loading your tasks...</p>
+        </div>
+      </section>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </main>
+  </body>
+</html>

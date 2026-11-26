@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#090e1b">
+    <meta name="description" content="An interactive playground for learning essential DOM skills with vanilla JavaScript.">
+    <title>DOM Lab — Interactive JavaScript Playground</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="DOM Lab home"><span class="brand-icon">&lt;/&gt;</span><span>DOM<span class="brand-accent">LAB</span></span></a>
+      <div class="topbar-tools">
+        <div class="clock-wrap"><span class="live-dot"></span><span class="clock-label">LOCAL TIME</span><time id="live-clock">--:--:--</time></div>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false"><span class="theme-icon" aria-hidden="true">☼</span><span class="theme-label">Light mode</span></button>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="intro reveal">
+        <div class="eyebrow"><span class="eyebrow-line"></span> VANILLA JAVASCRIPT PLAYGROUND</div>
+        <div class="intro-row">
+          <div>
+            <h1>Small interactions.<br><span>Big DOM energy.</span></h1>
+            <p class="intro-copy">A hands-on lab for the browser skills that make the web feel alive. Pick a demo, try it out, and see the DOM respond.</p>
+          </div>
+          <div class="intro-badge"><span class="badge-orbit">✳</span><span>10 INTERACTIVE<br>EXPERIMENTS</span></div>
+        </div>
+      </section>
+
+      <section class="lab-grid" aria-label="Interactive DOM experiments">
+        <article class="lab-card reveal">
+          <div class="card-heading"><div><span class="card-index">01</span><h2>Live clock</h2></div><span class="card-tag">TIMER</span></div>
+          <p class="card-description">A real-time clock updated every second.</p>
+          <div class="clock-demo"><span id="clock-date">Loading date…</span><strong id="clock-display">--:--:--</strong><span class="clock-zone" id="clock-zone">LOCAL TIME</span></div>
+          <div class="card-foot"><span class="live-dot"></span> UPDATING LIVE</div>
+        </article>
+
+        <article class="lab-card reveal">
+          <div class="card-heading"><div><span class="card-index">02</span><h2>Theme switcher</h2></div><span class="card-tag">THEME</span></div>
+          <p class="card-description">Flip the whole lab between night and day.</p>
+          <div class="theme-preview" aria-hidden="true"><span class="preview-sun">☼</span><span class="preview-moon">☾</span><span class="preview-stars">✦ &nbsp; · &nbsp; ✦</span></div>
+          <button class="action-button secondary-button full-button" type="button" data-theme-trigger>Toggle appearance <span aria-hidden="true">↗</span></button>
+        </article>
+
+        <article class="lab-card reveal">
+          <div class="card-heading"><div><span class="card-index">03</span><h2>Click counter</h2></div><span class="card-tag">EVENTS</span></div>
+          <p class="card-description">Count clicks, keep your streak, or start fresh.</p>
+          <div class="counter-display" aria-live="polite" id="counter-value">0</div>
+          <div class="button-row"><button class="action-button primary-button" id="counter-increase" type="button">Increase <span aria-hidden="true">+</span></button><button class="action-button secondary-button" id="counter-decrease" type="button">Decrease <span aria-hidden="true">−</span></button></div>
+          <button class="reset-button" id="counter-reset" type="button">Reset counter</button>
+        </article>
+
+        <article class="lab-card reveal">
+          <div class="card-heading"><div><span class="card-index">04</span><h2>Progress animator</h2></div><span class="card-tag">ANIMATION</span></div>
+          <p class="card-description">Animate a progress bar with requestAnimationFrame.</p>
+          <div class="progress-meta"><span>BUILD PROGRESS</span><strong id="progress-value">0%</strong></div>
+          <div class="progress-track" id="progress-track" role="progressbar" aria-label="Build progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="progress-fill" id="progress-fill"></div></div>
+          <div class="progress-caption" id="progress-caption">Ready when you are.</div>
+          <button class="action-button primary-button full-button" id="progress-start" type="button">Run animation <span aria-hidden="true">→</span></button>
+        </article>
+
+        <article class="lab-card reveal">
+          <div class="card-heading"><div><span class="card-index">05</span><h2>Project finder</h2></div><span class="card-tag">FILTER + SEARCH</span></div>
+          <p class="card-description">Combine a category filter with instant search.</p>
+          <label class="sr-only" for="project-search">Search projects</label>
+          <div class="search-wrap"><span aria-hidden="true">⌕</span><input id="project-search" type="search" placeholder="Search projects…" autocomplete="off"></div>
+          <div class="filter-row" role="group" aria-label="Filter projects">
+            <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">All</button>
+            <button class="filter-button" type="button" data-filter="design" aria-pressed="false">Design</button>
+            <button class="filter-button" type="button" data-filter="code" aria-pressed="false">Code</button>
+            <button class="filter-button" type="button" data-filter="tools" aria-pressed="false">Tools</button>
+          </div>
+          <div class="project-list" id="project-list" aria-live="polite">
+            <article class="project-item" data-category="design" data-name="Color system"><span class="project-symbol purple-symbol">◈</span><span><strong>Color system</strong><small>Design · Tokens</small></span><span class="project-arrow">↗</span></article>
+            <article class="project-item" data-category="code" data-name="Motion playground"><span class="project-symbol blue-symbol">⌘</span><span><strong>Motion playground</strong><small>Code · Animation</small></span><span class="project-arrow">↗</span></article>
+            <article class="project-item" data-category="tools" data-name="Snippet vault"><span class="project-symbol green-symbol">⌁</span><span><strong>Snippet vault</strong><small>Tools · Productivity</small></span><span class="project-arrow">↗</span></article>
+            <article class="project-item" data-category="design" data-name="Type scale"><span class="project-symbol orange-symbol">Aa</span><span><strong>Type scale</strong><small>Design · Typography</small></span><span class="project-arrow">↗</span></article>
+          </div>
+          <p class="empty-state" id="empty-projects" hidden>No projects match. Try another search.</p>
+          <div class="card-foot project-count" id="project-count">4 PROJECTS</div>
+        </article>
+
+        <article class="lab-card reveal">
+          <div class="card-heading"><div><span class="card-index">06</span><h2>Modal window</h2></div><span class="card-tag">OVERLAY</span></div>
+          <p class="card-description">Open, dismiss, or press Escape to close.</p>
+          <div class="modal-illustration" aria-hidden="true"><div class="mini-window"><span></span><span></span><span></span><div class="mini-window-line"></div><div class="mini-window-line short-line"></div><div class="mini-window-button"></div></div><span class="modal-spark">✦</span></div>
+          <button class="action-button primary-button full-button" id="open-modal" type="button">Open modal <span aria-hidden="true">↗</span></button>
+        </article>
+
+        <article class="lab-card reveal">
+          <div class="card-heading"><div><span class="card-index">07</span><h2>Accordion</h2></div><span class="card-tag">TOGGLE</span></div>
+          <p class="card-description">Expand an answer to reveal what’s inside.</p>
+          <div class="accordion">
+            <section class="accordion-item">
+              <h3><button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="answer-one"><span>What is the DOM?</span><span class="accordion-icon" aria-hidden="true">+</span></button></h3>
+              <div class="accordion-panel" id="answer-one" hidden><p>The Document Object Model is the browser’s structured representation of a web page. JavaScript can read and update it.</p></div>
+            </section>
+            <section class="accordion-item">
+              <h3><button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="answer-two"><span>Why use event listeners?</span><span class="accordion-icon" aria-hidden="true">+</span></button></h3>
+              <div class="accordion-panel" id="answer-two" hidden><p>Event listeners let your code respond to user actions such as clicks, typing, and keyboard input.</p></div>
+            </section>
+            <section class="accordion-item">
+              <h3><button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="answer-three"><span>What is vanilla JavaScript?</span><span class="accordion-icon" aria-hidden="true">+</span></button></h3>
+              <div class="accordion-panel" id="answer-three" hidden><p>It’s JavaScript used directly, without a framework or library handling the interaction for you.</p></div>
+            </section>
+          </div>
+          <div class="card-foot">CLICK A QUESTION TO EXPLORE</div>
+        </article>
+
+        <article class="lab-card reveal">
+          <div class="card-heading"><div><span class="card-index">08</span><h2>Newsletter form</h2></div><span class="card-tag">VALIDATION</span></div>
+          <p class="card-description">Get friendly feedback for a valid email address.</p>
+          <form id="newsletter-form" novalidate>
+            <label class="form-label" for="newsletter-email">EMAIL ADDRESS</label>
+            <input class="text-input" id="newsletter-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+            <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+            <button class="action-button primary-button full-button" type="submit">Join the list <span aria-hidden="true">→</span></button>
+          </form>
+          <div class="card-foot">NO SPAM. JUST GOOD STUFF.</div>
+        </article>
+
+        <article class="lab-card reveal">
+          <div class="card-heading"><div><span class="card-index">09</span><h2>Scroll reveal</h2></div><span class="card-tag">OBSERVER</span></div>
+          <p class="card-description">Cards fade in as they enter the viewport.</p>
+          <div class="reveal-demo"><span class="reveal-demo-icon">↓</span><span>SCROLL TO DISCOVER</span></div>
+          <div class="observer-status"><span class="observer-indicator"></span><span>IntersectionObserver active</span></div>
+          <div class="card-foot">THIS CARD REVEALED ON SCROLL</div>
+        </article>
+      </section>
+
+      <footer class="page-footer reveal">
+        <a class="brand" href="#top"><span class="brand-icon">&lt;/&gt;</span><span>DOM<span class="brand-accent">LAB</span></span></a>
+        <span>MADE TO PLAY. POWERED BY THE DOM.</span>
+        <a class="back-top" href="#top">BACK TO TOP ↑</a>
+      </footer>
+    </main>
+
+    <div class="modal-backdrop" id="modal-backdrop" hidden>
+      <section class="modal-dialog" id="demo-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-description" tabindex="-1">
+        <button class="modal-close" id="close-modal" type="button" aria-label="Close dialog">×</button>
+        <div class="modal-icon">✦</div>
+        <div class="eyebrow">A LITTLE DOM MAGIC</div>
+        <h2 id="modal-title">You opened the modal.</h2>
+        <p id="modal-description">This dialog is created with HTML, styled with CSS, and opened or dismissed with JavaScript event listeners.</p>
+        <button class="action-button primary-button" id="modal-done" type="button">Got it <span aria-hidden="true">✓</span></button>
+      </section>
+    </div>
+  </body>
+</html>

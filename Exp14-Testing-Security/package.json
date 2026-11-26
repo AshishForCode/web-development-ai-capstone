@@ -1,0 +1,16 @@
+{
+  "name": "exp14-testing-security",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "npm run test:unit && npm run test:api && npm run test:smoke",
+    "test:unit": "node --test test/validation.test.js",
+    "test:api": "node --test test/api.test.js",
+    "test:smoke": "playwright test",
+    "lighthouse": "lighthouse"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.55.0",
+    "lighthouse": "^13.6.0"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "web-development-ai-capstone",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "Exp15-Full-Stack-App",
+    "Exp15-Full-Stack-App/web"
+  ],
+  "scripts": {
+    "dev:api": "npm run dev --workspace=aster-studio-api",
+    "dev:web": "npm run dev --workspace=aster-studio-web",
+    "build:web": "npm run build --workspace=aster-studio-web",
+    "test:api": "npm test --workspace=aster-studio-api"
+  }
+}

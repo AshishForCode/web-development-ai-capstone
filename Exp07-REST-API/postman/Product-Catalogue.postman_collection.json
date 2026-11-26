@@ -1,0 +1,68 @@
+{
+  "info": {
+    "name": "Product Catalogue API",
+    "description": "End-to-end API requests arranged in dependency order. Run the requests from top to bottom.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" },
+    { "key": "productId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/health" },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('API and database are healthy', () => { pm.response.to.have.status(200); pm.expect(pm.response.json().status).to.eql('ok'); });"] } }]
+    },
+    {
+      "name": "List products",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/products?page=1&limit=20&sort=-createdAt" },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('List returns data and pagination metadata', () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.data).to.be.an('array'); pm.expect(body.meta).to.include.all.keys('page', 'limit', 'total', 'pages'); });"] } }]
+    },
+    {
+      "name": "Create product",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"name\": \"Wireless Headphones\",\n  \"description\": \"Over-ear Bluetooth headphones\",\n  \"category\": \"electronics\",\n  \"price\": 79.99,\n  \"quantity\": 12,\n  \"inStock\": true\n}", "options": { "raw": { "language": "json" } } },
+        "url": "{{baseUrl}}/api/products"
+      },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Product is created with Location header', () => { pm.response.to.have.status(201); const body = pm.response.json(); pm.expect(body.data._id).to.be.a('string'); pm.expect(pm.response.headers.get('Location')).to.include(body.data._id); pm.collectionVariables.set('productId', body.data._id); pm.environment.set('productId', body.data._id); });"] } }]
+    },
+    {
+      "name": "Get product by ID",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/products/{{productId}}" },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Created product can be retrieved', () => { pm.response.to.have.status(200); pm.expect(pm.response.json().data._id).to.eql(pm.environment.get('productId')); });"] } }]
+    },
+    {
+      "name": "Replace product",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"name\": \"Wireless Headphones - Updated\",\n  \"description\": \"Updated over-ear Bluetooth headphones\",\n  \"category\": \"electronics\",\n  \"price\": 74.99,\n  \"quantity\": 10,\n  \"inStock\": true\n}", "options": { "raw": { "language": "json" } } },
+        "url": "{{baseUrl}}/api/products/{{productId}}"
+      },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('PUT replaces the product', () => { pm.response.to.have.status(200); pm.expect(pm.response.json().data.name).to.eql('Wireless Headphones - Updated'); });"] } }]
+    },
+    {
+      "name": "Patch product",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"quantity\": 8\n}", "options": { "raw": { "language": "json" } } },
+        "url": "{{baseUrl}}/api/products/{{productId}}"
+      },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('PATCH updates only the supplied field', () => { pm.response.to.have.status(200); pm.expect(pm.response.json().data.quantity).to.eql(8); pm.expect(pm.response.json().data.price).to.eql(74.99); });"] } }]
+    },
+    {
+      "name": "Delete product",
+      "request": { "method": "DELETE", "url": "{{baseUrl}}/api/products/{{productId}}" },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Product is deleted with no response body', () => { pm.response.to.have.status(204); pm.expect(pm.response.text()).to.eql(''); });"] } }]
+    },
+    {
+      "name": "Invalid product ID",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/products/not-an-object-id" },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Invalid ID returns a normalized JSON 400', () => { pm.response.to.have.status(400); pm.expect(pm.response.json().error).to.include('invalid'); });"] } }]
+    }
+  ]
+}
