@@ -7,6 +7,7 @@ import { useSession } from "@/components/session-provider";
 
 const publicLinks = [
   { href: "/", label: "Home" },
+  { href: "/projects", label: "Projects" },
   { href: "/about", label: "About" },
   { href: "/services", label: "Services" },
   { href: "/contact", label: "Contact" }
@@ -37,8 +38,9 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                 {label}
               </Link>
             ))}
-            <Link className="nav-cta" href={user ? "/dashboard" : "/login"} onClick={() => setOpen(false)}>
-              {user ? "Open workspace" : "Log in"} <span aria-hidden="true">↗</span>
+            {!user && <Link href="/login" onClick={() => setOpen(false)}>Log in</Link>}
+            <Link className="nav-cta" href={user ? "/dashboard" : "/register"} onClick={() => setOpen(false)}>
+              {user ? "Open workspace" : "Create account"} <span aria-hidden="true">↗</span>
             </Link>
           </nav>
         </header>

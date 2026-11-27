@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { useSession } from "@/components/session-provider";
 
 const tools = [
   { href: "/studio", number: "01", label: "Content studio", description: "Shape your thoughts into ready-to-share content.", icon: "✦", tone: "lavender" },
@@ -7,6 +10,11 @@ const tools = [
 ];
 
 export default function DashboardPage() {
+  const { user } = useSession();
+  const dashboardTools = user?.role === "admin"
+    ? [...tools, { href: "/admin/students", number: "04", label: "Student directory", description: "Manage student records and review academic summaries.", icon: "♙", tone: "mint" }]
+    : tools;
+
   return (
     <div className="workspace-page">
       <div className="workspace-heading">
@@ -19,7 +27,7 @@ export default function DashboardPage() {
       </section>
       <div className="section-title-row"><div><p className="eyebrow">YOUR TOOLKIT</p><h2>Pick up where inspiration leads</h2></div><span className="tool-count">03 studios</span></div>
       <section className="tool-grid">
-        {tools.map((tool) => <Link className="tool-card" href={tool.href} key={tool.href}>
+        {dashboardTools.map((tool) => <Link className="tool-card" href={tool.href} key={tool.href}>
           <div className={`tool-icon ${tool.tone}`}>{tool.icon}</div><span className="tool-number">{tool.number}</span>
           <h3>{tool.label}</h3><p>{tool.description}</p><span className="tool-arrow">Explore studio <b>↗</b></span>
         </Link>)}

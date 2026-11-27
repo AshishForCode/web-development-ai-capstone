@@ -2,6 +2,17 @@
 
 Aster Studio is the deployable full-stack capstone: a public marketing site and a protected creative workspace for content, helpdesk chat, and image generation, with admin-only student management.
 
+## Exp 15 task-sheet match
+
+| Requirement | Aster Studio implementation | Status |
+| --- | --- | --- |
+| Responsive frontend | Next.js and TypeScript public site, registration/login, dashboard, content studio, helpdesk, image tools, and admin student UI | Implemented |
+| Backend | Express REST API with authentication, student, content, chat, image, and health endpoints | Implemented |
+| Database | MongoDB/Mongoose user and student models; local development can use ephemeral MongoDB, production is configured for Atlas | Implemented; Atlas production connection not configured yet |
+| Authentication | Public registration/login, bcrypt password hashes, JWT sessions, and admin role checks | Implemented |
+| Generative AI API | OpenAI-backed text generation and chat; image generation via Pollinations/OpenAI and optional Gemini image captioning | Implemented; provider keys must be configured for live AI services |
+| Cloud deployment | Vercel frontend, Render API Blueprint, and MongoDB Atlas deployment steps are documented | **Pending:** no production URLs or live deployment verification yet |
+
 ## Architecture
 
 ```text
@@ -18,7 +29,7 @@ Browser
                       └─ Mongoose → MongoDB Atlas
 ```
 
-The API composes the existing experiment modules from their sibling folders; those folders must remain in the repository checkout when deploying the API. The root npm workspace installs their shared runtime dependencies in the repository-level `node_modules`. The older Exp15 task-manager sample files are no longer mounted as product routes.
+The API composes the existing experiment modules from their sibling folders; those folders must remain in the repository checkout when deploying the API. The root npm workspace installs their shared runtime dependencies in the repository-level `node_modules`. Exp 15 is a single Aster Studio application; it does not include the earlier standalone task-manager scaffold.
 
 Passwords use bcrypt hashes, access tokens expire after one hour, and role checks use the user's current database role. Registration never accepts a role. Public pages are open, the workspace requires a valid token, and student management requires an administrator token on both the client and the API. Browser code has one API client module; it adds bearer tokens, normalizes errors, and clears the local session on HTTP 401.
 
@@ -32,7 +43,7 @@ Requirements: Node.js 18.18 or newer and npm.
    npm install
    ```
 
-2. Copy `Exp15-Full-Stack-App/.env.example` to `Exp15-Full-Stack-App/.env`. Replace `JWT_SECRET` with a random value of at least 32 characters. The local example enables demo-user seeding and local demo AI; do not copy these settings into production.
+2. Copy `Exp15-Full-Stack-App/.env.example` to `Exp15-Full-Stack-App/.env`. Replace `JWT_SECRET` with a random value of at least 32 characters. The local example enables demo-user seeding and demo AI; do not copy these settings into production.
 3. Optionally set `NEXT_PUBLIC_API_BASE` in `Exp15-Full-Stack-App/web/.env.local`; the default is `http://localhost:4000/api`.
 4. Start the API and frontend in separate terminals from the repository root:
 
@@ -41,7 +52,7 @@ Requirements: Node.js 18.18 or newer and npm.
    npm run dev:web
    ```
 
-5. Open `http://localhost:3000`. The API health check is `http://localhost:4000/api/health`.
+5. Open `http://localhost:3000`. Create an account on `/register`, then use the API health check at `http://localhost:4000/api/health`.
 
 The local API starts an ephemeral MongoDB when `MONGODB_URI` is unset. Its data is lost when the process stops. With `SEED_DEMO_USERS=true`, the development API seeds:
 
@@ -59,9 +70,11 @@ Change these values in `.env` before sharing a local demo. Demo seeding is rejec
 | Route | Access | Purpose |
 | --- | --- | --- |
 | `/` | Public | Marketing home |
+| `/projects` | Public | Gallery of all 15 experiments and their local demos or guides |
 | `/about` | Public | About Aster Studio |
 | `/services` | Public | Product studios |
 | `/contact` | Public | Contact form using Exp 4 validation; demo-only, no message is transmitted |
+| `/register` | Public | Validated account creation; new accounts receive the regular-user role |
 | `/login` | Public | Sign in |
 | `/dashboard` | Authenticated | Workspace overview |
 | `/studio` | Authenticated | Content studio |
@@ -199,6 +212,10 @@ The one-time command promotes only that already-registered account. Do not add t
 | Image studio | Exp 12 | Pollinations, OpenAI, local SVG demo, prompt enhancement, and optional Gemini captioning |
 | Hosting and release process | Exp 13 | Vercel, Render, Atlas, CORS, environment ownership, rollback and smoke-check practices |
 | Quality/security checks | Exp 14 | API tests, role checks, exact-origin CORS, no public student writes, and safe production configuration |
+
+## Project implementation brief
+
+The capstone brief is to build one complete AI-enabled full-stack application with a responsive frontend, backend, database, authentication, generative AI, and cloud deployment. Aster Studio brings these layers together with a Next.js and TypeScript frontend, Express REST API, MongoDB persistence, bcrypt/JWT authentication, content and chat generation, image tools, and administrator-only student management. AI provider keys stay on the server; local demo mode supports development without credentials.
 
 ## Verification
 

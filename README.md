@@ -45,6 +45,17 @@ npm run dev:web
 
 The frontend is available at `http://localhost:3000`; the API health endpoint is `http://localhost:4000/api/health`.
 
+### Open the project gallery
+
+Start the frontend and the project demos in separate terminals:
+
+```sh
+npm run dev:web
+npm run demos:start
+```
+
+Open `/projects` on the frontend to browse all 15 experiments. The launcher serves Experiments 1–12 on ports `4101`–`4112`, starts the Exp 15 API on port `4000`, and uses local demo providers for AI features. It runs one temporary MongoDB instance for the database-backed demos; their data is discarded when the launcher stops. Experiments 13–14 link to their deployment and testing guides.
+
 ### Verify
 
 ```sh

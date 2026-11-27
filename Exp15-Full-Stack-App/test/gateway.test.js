@@ -50,6 +50,27 @@ test("mutating AI routes also reject anonymous requests", async () => {
   }
 });
 
+test("registration validates input and rejects public role assignment", async () => {
+  const response = await fetch(`${baseUrl}/api/auth/register`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      name: "New User",
+      email: "new-user@example.com",
+      password: "A-valid-password-123",
+      role: "admin"
+    })
+  });
+
+  assert.equal(response.status, 400);
+  assert.match((await response.json()).fields.role, /not supported/i);
+});
+
+test("the obsolete task-manager API is not part of the capstone", async () => {
+  const response = await fetch(`${baseUrl}/api/tasks`);
+  assert.equal(response.status, 404);
+});
+
 test("health reports unavailable when MongoDB is disconnected", async () => {
   const response = await fetch(`${baseUrl}/api/health`);
   assert.equal(response.status, 503);

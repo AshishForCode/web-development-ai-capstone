@@ -64,6 +64,12 @@ document.querySelector("#provider").addEventListener("change", (event) => {
   document.querySelector("#provider-hint").textContent = hints[event.target.value];
 });
 
+if (new URLSearchParams(window.location.search).get("provider") === "demo") {
+  const providerSelect = document.querySelector("#provider");
+  providerSelect.value = "demo";
+  providerSelect.dispatchEvent(new Event("change"));
+}
+
 function showGenerateError(message) {
   showFormError(message);
   stageEmpty.hidden = true;

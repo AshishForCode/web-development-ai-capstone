@@ -43,7 +43,7 @@ export default function LoginPage() {
           {error && <p className="inline-error" role="alert">{error}</p>}
           <button className="button button-dark login-submit" type="submit" disabled={busy}>{busy ? "Opening your workspace…" : "Log in"} <span>↗</span></button>
         </form>
-        <p className="login-footnote">Need a demo account? Ask your administrator for access.</p>
+        <p className="login-footnote">New to Aster? <Link href="/register">Create an account</Link></p>
       </section>
     </div>
   );

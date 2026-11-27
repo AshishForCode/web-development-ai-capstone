@@ -3,12 +3,21 @@
   "version": "1.0.0",
   "private": true,
   "workspaces": [
+    "Exp05-CRUD-App",
+    "Exp06-Authentication",
+    "Exp07-REST-API",
+    "Exp08-Student-Management",
+    "Exp09-AI-Text-Generation",
+    "Exp10-AI-Chatbot",
+    "Exp11-Content-Generator",
+    "Exp12-AI-Image-Studio",
     "Exp15-Full-Stack-App",
     "Exp15-Full-Stack-App/web"
   ],
   "scripts": {
     "dev:api": "npm run dev --workspace=aster-studio-api",
     "dev:web": "npm run dev --workspace=aster-studio-web",
+    "demos:start": "node scripts/start-project-demos.js",
     "build:web": "npm run build --workspace=aster-studio-web",
     "test:api": "npm test --workspace=aster-studio-api"
   }

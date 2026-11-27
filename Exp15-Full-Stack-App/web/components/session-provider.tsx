@@ -16,6 +16,7 @@ interface SessionContextValue {
   user: User | null;
   loading: boolean;
   login: (email: string, password: string) => Promise<void>;
+  register: (name: string, email: string, password: string) => Promise<void>;
   logout: () => void;
 }
 
@@ -59,13 +60,23 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     setUser(result.user);
   }, []);
 
+  const register = useCallback(async (name: string, email: string, password: string) => {
+    const result = await api.post<{ user: User; token: string }>("/auth/register", {
+      name,
+      email,
+      password
+    });
+    saveSession(result.token);
+    setUser(result.user);
+  }, []);
+
   const logout = useCallback(() => {
     clearSession();
     setUser(null);
     router.replace("/");
   }, [router]);
 
-  const value = useMemo(() => ({ user, loading, login, logout }), [user, loading, login, logout]);
+  const value = useMemo(() => ({ user, loading, login, register, logout }), [user, loading, login, register, logout]);
   return <SessionContext.Provider value={value}>{children}</SessionContext.Provider>;
 }
 
