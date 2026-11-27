@@ -165,3 +165,21 @@ footer span:last-child { letter-spacing: .7px; }
   footer { gap: 8px; font-size: 7px; }
   footer span:nth-child(2) { display: none; }
 }
+
+body::after {
+  position: fixed;
+  top: 14px;
+  right: 14px;
+  z-index: 9999;
+  padding: 7px 10px;
+  border: 1px solid rgba(31, 41, 55, .12);
+  border-radius: 999px;
+  color: rgba(31, 41, 55, .68);
+  background: rgba(255, 255, 255, .72);
+  content: "Ashish Sharma 23BCON1755";
+  font: 500 11px/1 system-ui, sans-serif;
+  letter-spacing: .03em;
+  pointer-events: none;
+  user-select: none;
+  backdrop-filter: blur(8px);
+}

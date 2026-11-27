@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: aster-studio-api
+    runtime: node
+    rootDir: .
+    buildCommand: npm install --omit=dev
+    startCommand: npm run start --workspace=aster-studio-api
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: MONGODB_URI
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      - key: AI_PROVIDER
+        value: openai
+      - key: OPENAI_API_KEY
+        sync: false

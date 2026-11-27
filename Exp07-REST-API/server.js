@@ -20,7 +20,27 @@ app.get("/api/health", (req, res) => {
   });
 });
 app.get("/api/openapi.json", (req, res) => res.json(openapi));
-app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(openapi));
+app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(openapi, {
+  customCss: `
+    body::after {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      z-index: 9999;
+      padding: 7px 10px;
+      border: 1px solid rgba(31, 41, 55, .12);
+      border-radius: 999px;
+      color: rgba(31, 41, 55, .68);
+      background: rgba(255, 255, 255, .72);
+      content: "Ashish Sharma 23BCON1755";
+      font: 500 11px/1 system-ui, sans-serif;
+      letter-spacing: .03em;
+      pointer-events: none;
+      user-select: none;
+      backdrop-filter: blur(8px);
+    }
+  `
+}));
 app.use("/api/products", productRoutes);
 app.use(notFound);
 app.use(errorHandler);

@@ -125,6 +125,8 @@ Pollinations requires no API key. Provider keys are read only by the Express ser
 
 ## Deployment checklist
 
+Deploy the Vercel frontend first to get its production origin. It can build with its local API default temporarily. Then create the Render API with that exact origin in `CORS_ORIGINS`, and finally set `NEXT_PUBLIC_API_BASE` in Vercel to the Render API URL and redeploy the frontend.
+
 ### MongoDB Atlas
 
 - [ ] Create a production cluster and a least-privilege application database user.
@@ -134,7 +136,8 @@ Pollinations requires no API key. Provider keys are read only by the Express ser
 
 ### Express API on Render
 
-- [ ] Connect the full repository. Set the **Root Directory** to the repository root, not `Exp15-Full-Stack-App`, because the gateway imports the sibling experiment modules.
+- [ ] Create a Render Blueprint from the repository root using [`render.yaml`](../render.yaml). It configures the API service, health check, generated JWT secret, and prompts for `MONGODB_URI`, `CORS_ORIGINS`, and `OPENAI_API_KEY`.
+- [ ] Confirm the service **Root Directory** is the repository root, not `Exp15-Full-Stack-App`, because the gateway imports sibling experiment modules.
 - [ ] Use the Node runtime and `npm install --omit=dev` as the build/install command. The API's `mongodb-memory-server` is development-only, so production does not download or bundle a local database.
 - [ ] Set the start command to `npm run start --workspace=aster-studio-api`.
 - [ ] Set `MONGODB_URI`, a strong `JWT_SECRET`, `NODE_ENV=production`, `CORS_ORIGINS`, and optional AI/branding variables. Production startup rejects missing/wildcard CORS configuration.
@@ -149,6 +152,16 @@ Pollinations requires no API key. Provider keys are read only by the Express ser
 - [ ] Add exact deployed origins to Render's `CORS_ORIGINS`, redeploy the API, then redeploy the frontend.
 - [ ] Verify login, a generated content response, helpdesk chat, image generation, and admin-only student access on the deployed site.
 - [ ] Confirm browser bundles and requests contain no MongoDB URI, JWT secret, or AI provider key.
+
+### Provision the first administrator
+
+Production demo-user seeding is disabled, and public registration always creates a regular user. After deploying, register the account that should manage students. Temporarily allow your current IP in Atlas Network Access, then from the repository root set the production `MONGODB_URI` and registered account's `ADMIN_EMAIL` in the ignored `Exp15-Full-Stack-App/.env` file and run:
+
+```sh
+npm run provision-admin --workspace=aster-studio-api
+```
+
+The one-time command promotes only that already-registered account. Do not add these production values to the repository or Render configuration; remove them from the local `.env` and remove your temporary Atlas IP rule when finished.
 
 ## Rollback procedure
 
