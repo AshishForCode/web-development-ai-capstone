@@ -2,6 +2,7 @@
   "name": "aster-studio-web",
   "version": "1.0.0",
   "private": true,
+  "author": "Ashish Sharma <ashish.23bcon1755@jecrcu.edu.in>",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

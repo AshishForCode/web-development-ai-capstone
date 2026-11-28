@@ -51,7 +51,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
           <span className="brand-mark">a</span><span>Aster<span className="brand-light">Studio</span></span>
         </Link>
         <p>Thoughtful tools for your next bright idea.</p>
-        <span>© {new Date().getFullYear()} Aster Studio</span>
+        <span>© {new Date().getFullYear()} Ashish Sharma · Jaipur · <a href="mailto:ashish.23bcon1755@jecrcu.edu.in">Email</a></span>
       </footer>
     </div>
   );

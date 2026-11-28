@@ -2,7 +2,6 @@ const express = require("express");
 const {
   buildDemoContent,
   createPrompt,
-  generateContent,
   validateRequest
 } = require("../../../Exp11-Content-Generator/src/generator");
 const {
